@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: fintech-payments-enterprise
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/paymentsdb}
+    username: ${SPRING_DATASOURCE_USERNAME:fintech}
+    password: ${SPRING_DATASOURCE_PASSWORD:fintech123}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: 5672
+    username: guest
+    password: guest
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: 6379
+server:
+  port: 8080
+security:
+  jwt:
+    secret: ${JWT_SECRET:1234567890123456789012345678901234567890123456789012345678901234}
+    expiration-minutes: 60
+payments:
+  rabbit:
+    exchange: payments.exchange
+    queue: payments.queue
+    routing-key: payments.created
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

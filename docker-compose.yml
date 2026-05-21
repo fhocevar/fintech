@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: fintech-postgres
+    environment:
+      POSTGRES_DB: paymentsdb
+      POSTGRES_USER: fintech
+      POSTGRES_PASSWORD: fintech123
+    ports: ["5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7
+    container_name: fintech-redis
+    ports: ["6379:6379"]
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: fintech-rabbitmq
+    ports: ["5672:5672", "15672:15672"]
+  api:
+    build: .
+    container_name: fintech-api
+    depends_on: [postgres, redis, rabbitmq]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/paymentsdb
+      SPRING_DATASOURCE_USERNAME: fintech
+      SPRING_DATASOURCE_PASSWORD: fintech123
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_DATA_REDIS_HOST: redis
+    ports: ["8080:8080"]
+volumes:
+  postgres_data:

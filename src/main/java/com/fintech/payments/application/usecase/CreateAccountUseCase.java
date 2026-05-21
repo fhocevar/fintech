@@ -1,0 +1,3 @@
+package com.fintech.payments.application.usecase;
+import com.fintech.payments.domain.model.Account;import com.fintech.payments.domain.repository.*;import org.springframework.stereotype.Service;import java.util.UUID;
+@Service public class CreateAccountUseCase{private final AccountRepository acc;private final UserRepository user;public CreateAccountUseCase(AccountRepository acc,UserRepository user){this.acc=acc;this.user=user;} public Account execute(UUID userId){user.findById(userId).orElseThrow(()->new IllegalArgumentException("User not found"));acc.findByUserId(userId).ifPresent(a->{throw new IllegalStateException("User already has an account");});return acc.save(Account.create(userId));}}

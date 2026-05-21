@@ -1,0 +1,3 @@
+package com.fintech.payments.application.usecase;
+import com.fintech.payments.domain.model.Payment;import com.fintech.payments.domain.repository.PaymentRepository;import org.springframework.stereotype.Service;import java.math.BigDecimal;import java.util.UUID;
+@Service public class ProcessPaymentUseCase{private final PaymentRepository repo;public ProcessPaymentUseCase(PaymentRepository repo){this.repo=repo;} public void execute(UUID id){Payment p=repo.findById(id).orElseThrow(()->new IllegalArgumentException("Payment not found"));p.markAsProcessing();if(p.getMoney().amount().compareTo(new BigDecimal("10000"))<=0)p.approve();else p.reject();repo.save(p);}}

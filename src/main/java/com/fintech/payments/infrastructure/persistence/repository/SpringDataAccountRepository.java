@@ -1,0 +1,1 @@
+package com.fintech.payments.infrastructure.persistence.repository;import com.fintech.payments.infrastructure.persistence.entity.AccountEntity;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;public interface SpringDataAccountRepository extends JpaRepository<AccountEntity,UUID>{Optional<AccountEntity> findByUserId(UUID userId);}

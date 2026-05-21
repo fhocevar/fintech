@@ -1,0 +1,3 @@
+package com.fintech.payments.application.usecase;
+import com.fintech.payments.domain.model.User;import com.fintech.payments.domain.repository.UserRepository;import org.springframework.security.crypto.password.PasswordEncoder;import org.springframework.stereotype.Service;
+@Service public class CreateUserUseCase{private final UserRepository repo;private final PasswordEncoder enc;public CreateUserUseCase(UserRepository repo,PasswordEncoder enc){this.repo=repo;this.enc=enc;} public User execute(String n,String d,String e,String p){if(repo.existsByEmail(e))throw new IllegalStateException("Email already registered");return repo.save(User.create(n,d,e,enc.encode(p)));}}

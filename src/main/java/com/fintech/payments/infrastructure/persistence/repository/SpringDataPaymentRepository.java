@@ -1,0 +1,1 @@
+package com.fintech.payments.infrastructure.persistence.repository;import com.fintech.payments.infrastructure.persistence.entity.PaymentEntity;import org.springframework.data.jpa.repository.JpaRepository;import java.util.UUID;public interface SpringDataPaymentRepository extends JpaRepository<PaymentEntity,UUID>{}
